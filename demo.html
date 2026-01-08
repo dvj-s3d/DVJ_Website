@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DVJ Event Visualization — Premium 3D Event Visualization Studio</title>
+  <link rel="preconnect" href="https://fonts.google.com/specimen/Poppins">
+  <link
+    href="https://fonts.google.com/specimen/Poppins/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --ivory: #f8f5ef;
+      --beige: #efe9df;
+      --gold: #c7a56a;
+      --gold-strong: #b89454;
+      --ink: #1f1c17;
+      --muted: #6f6a60;
+      --glass: rgba(255, 255, 255, 0.55);
+      --glass-stroke: rgba(255, 255, 255, 0.35);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 6px 20px rgba(0, 0, 0, 0.06);
+      --radius: 18px;
+      --radius-lg: 24px;
+      --container: 1180px;
+      --grad: radial-gradient(1200px 600px at 60% -10%, rgba(199, 165, 106, 0.18), rgba(255, 255, 255, 0) 60%),
+        radial-gradient(900px 500px at -10% 30%, rgba(235, 221, 198, 0.28), rgba(255, 255, 255, 0) 60%);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      scroll-behavior: smooth;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      max-width: 100%;
+      display: block
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px
+    }
+
+    .heading {
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.15;
+      letter-spacing: .2px;
+      color: var(--ink);
+    }
+
+    .subtle {
+      color: var(--muted)
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: .35s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-strong));
+      color: #fff !important;
+      box-shadow: 0 10px 30px rgba(199, 165, 106, .35), inset 0 1px 0 rgba(255, 255, 255, .35)
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(199, 165, 106, .42)
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, .6);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 0, 0, .06);
+      color: var(--ink)
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, .8);
+      transform: translateY(-2px)
+    }
+
+    /* Top Nav */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .35));
+      border-bottom: 1px solid rgba(0, 0, 0, .06)
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: auto;
+    }
+
+    .brand h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      margin: 0
+    }
+
+    .nav a {
+      font-weight: 500;
+      color: var(--ink);
+      opacity: .85
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center
+    }
+
+    .nav-cta {
+      display: none
+    }
+
+    @media(min-width:900px) {
+      .nav-cta {
+        display: flex;
+        gap: 12px
+      }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding-top: 110px;
+      overflow: hidden;
+      background: var(--grad), linear-gradient(180deg, #fffdf8 0%, #f8f5ef 60%, #fffdf8 100%);
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 40px;
+      align-items: center;
+      min-height: 86vh
+    }
+
+    .hero h2 {
+      font-size: 52px;
+      margin: 0 0 14px
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #544e45;
+      max-width: 48ch;
+      margin: 0 0 28px
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: linear-gradient(160deg, #f1ebdf, #ffffff)
+    }
+
+    .hero-media:before {
+      content: "";
+      position: absolute;
+      inset: -30% -10% auto auto;
+      height: 300px;
+      width: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(199, 165, 106, .35), rgba(199, 165, 106, 0) 60%);
+      filter: blur(20px)
+    }
+
+    .glass-tag {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-stroke);
+      font-weight: 600;
+      font-size: 12px;
+      color: #6a5f50
+    }
+
+    .video {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.02) saturate(1.02);
+      transform: scale(1.06);
+      transition: all .7s;
+    }
+
+    .video:hover {
+      transform: scale(1.02);
+      transition: all .7s;
+    }
+
+    .hero-stats {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .chip {
+      background: var(--glass);
+      border: 1px solid var(--glass-stroke);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #4c463d
+    }
+
+    /* Section base */
+    section {
+      padding: 96px 0
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px
+    }
+
+    .rule {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(199, 165, 106, .6), rgba(199, 165, 106, .15), rgba(0, 0, 0, 0));
+      flex: 1
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 12px;
+      color: #7e7568;
+      font-weight: 700
+    }
+
+    /* About */
+    .about {
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%)
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 44px;
+      align-items: center
+    }
+
+    .about-card {
+      background: rgba(255, 255, 255, .75);
+      border: 1px solid rgba(0, 0, 0, .06);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 28px
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px
+    }
+
+    .pill {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(248, 245, 239, .8);
+      border: 1px solid rgba(0, 0, 0, .06);
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-strong));
+      box-shadow: 0 0 0 2px rgba(199, 165, 106, .2)
+    }
+
+    .process {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(140deg, #f5efe5, #ffffff)
+    }
+
+    .process img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      filter: contrast(1.05) saturate(1.02)
+    }
+
+    .process .overlay {
+      position: absolute;
+      inset: auto 16px 16px 16px;
+      background: var(--glass);
+      border: 1px solid var(--glass-stroke);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #5b5449;
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+
+    /* Services */
+    .services {
+      background: linear-gradient(180deg, #fffdf8 0%, #f6efe4 100%)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px
+    }
+
+    .card {
+      width: calc(33.33% - 12px);
+      grid-column: span 4;
+      background: rgba(255, 255, 255, .5);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, .7);
+      outline: 1px solid rgba(0, 0, 0, .06);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: .35s ease
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, .12)
+    }
+
+    .card .thumb {
+      height: 160px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 14px
+    }
+
+    .card .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform .5s ease
+    }
+
+    .card:hover .thumb img {
+      transform: scale(1.06)
+    }
+
+    .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(199, 165, 106, .25), rgba(255, 255, 255, .9));
+      color: #7b6a4a;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6)
+    }
+
+    /* Portfolio */
+    .portfolio {
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%)
+    }
+
+    .filter {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px
+    }
+
+    .tab {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, .06);
+      background: #fff;
+      color: #5a5247;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .tab.active,
+    .tab:hover {
+      background: linear-gradient(135deg, rgba(199, 165, 106, .18), rgba(255, 255, 255, 1));
+      color: #3a332a
+    }
+
+    .masonry {
+      columns: 1;
+      column-gap: 18px
+    }
+
+    @media(min-width:700px) {
+      .masonry {
+        columns: 2
+      }
+    }
+
+    @media(min-width:1000px) {
+      .masonry {
+        columns: 3
+      }
+    }
+
+    .item {
+      break-inside: avoid;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+      background: #fff
+    }
+
+    .item img {
+      width: 100%;
+      display: block;
+      transition: transform .6s ease, filter .6s ease
+    }
+
+    .item:hover img {
+      transform: scale(1.04)
+    }
+
+    .glow:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(400px 200px at 70% 10%, rgba(199, 165, 106, .14), transparent 60%);
+      opacity: 0;
+      transition: .4s ease
+    }
+
+    .item:hover.glow:after {
+      opacity: 1
+    }
+
+    .badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      background: var(--glass);
+      border: 1px solid var(--glass-stroke);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #5a5247;
+      backdrop-filter: blur(8px)
+    }
+
+    /* Contact */
+    .contact {
+      background:
+        radial-gradient(900px 500px at 100% 0%, rgba(199, 165, 106, .18), transparent 60%),
+        radial-gradient(700px 400px at 0% 100%, rgba(235, 221, 198, .35), transparent 60%),
+        linear-gradient(180deg, #fffdf8, #ffffff);
+      position: relative
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      gap: 32px;
+      align-items: start
+    }
+
+    .form {
+      background: rgba(255, 255, 255, .7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 0, .06);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow)
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px
+    }
+
+    label {
+      font-size: 13px;
+      color: #6e6659;
+      font-weight: 600
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, .06);
+      background: #fff;
+      font-size: 15px;
+      color: #2e2a23;
+      outline: none;
+      transition: border .2s, box-shadow .2s
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(199, 165, 106, .6);
+      box-shadow: 0 0 0 4px rgba(199, 165, 106, .12)
+    }
+
+    .contact-aside {
+      background: linear-gradient(135deg, #fff, #f5eee3);
+      border: 1px solid rgba(0, 0, 0, .06);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden
+    }
+
+    .soft-shape {
+      position: absolute;
+      inset: auto -60px -60px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(199, 165, 106, .35), rgba(199, 165, 106, 0) 60%);
+      filter: blur(18px)
+    }
+
+    .contact-icons {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, .06);
+      box-shadow: var(--shadow);
+      transition: .3s
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-3px)
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid rgba(0, 0, 0, .06);
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%)
+    }
+
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .foot small {
+      color: #7a7266
+    }
+
+    /* Responsive */
+    @media(max-width:1000px) {
+      .hero-wrap {
+        grid-template-columns: 1fr;
+        gap: 24px
+      }
+
+      .hero h2 {
+        font-size: 42px
+      }
+
+      .video {
+        height: 420px
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr
+      }
+
+      .contact-wrap {
+        grid-template-columns: 1fr
+      }
+
+      .card {
+        grid-column: span 6
+      }
+    }
+
+    @media(max-width:700px) {
+      .nav-inner {
+        padding: 10px 0
+      }
+
+      .hero h2 {
+        font-size: 34px
+      }
+
+      .video {
+        height: 300px
+      }
+
+      .card {
+        grid-column: span 12
+      }
+
+      .values {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* Smooth reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .whatsapp-icon {
+      font-size: 20px;
+    }
+
+    .d-flex {
+      display: flex !important;
+      flex-wrap: wrap !important;
+    }
+
+    .align-items-center {
+      align-items: center !important;
+    }
+
+    .me-3 {
+      margin-right: 5px;
+    }
+
+    .text-white {
+      color: white;
+    }
+
+    .justify-content-center {
+      justify-content: center;
+    }
+
+    .owl-carousel .item {
+      max-height: 400px;
+      height: 400px;
+      /* fixed visible height */
+      overflow: hidden;
+      position: relative;
+      border-radius: 10px;
+      margin: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .owl-carousel .item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* fills container without distortion */
+      /* display: block; */
+    }
+
+    /* Optional caption styling */
+    .owl-carousel .badge {
+      position: absolute;
+      bottom: 10px;
+      height: 32px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      padding: 5px 10px;
+      font-size: 14px;
+      border-radius: 5px;
+    }
+
+    .contact-img {
+      margin-bottom: 10px;
+      border-radius: 22px;
+      width: 100%;
+      height: 285px;
+      object-fit: cover;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 6px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(0, 0, 0, .06);
+    }
+
+    /* Footer Slider */
+
+    /* Write your CSS code here */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: "Rubik", sans-serif;
+      background-color: #f6f2ef;
+    } */
+
+    .footer-slider .burger-slider {
+      /* overflow: hidden;
+      background-color: white;
+      width: 80vw;
+      height: 200px;
+      position: relative; */
+    }
+
+    .footer-slider .burger-slider::after,
+    .footer-slider .burger-slider::before {
+
+      position: absolute;
+      width: 50px;
+      height: 100%;
+      content: "";
+      background: linear-gradient(to right, rgba(246, 242, 239, 1) 0%, rgba(246, 242, 239, 0) 100%);
+    }
+
+    .footer-slider .burger-slider::before {
+      left: 0;
+      top: 0;
+      z-index: 2;
+    }
+
+    .footer-slider .burger-slider::after {
+      right: 0;
+      top: 0;
+      transform: rotateZ(180deg);
+    }
+
+    .footer-slider .slider-wrapper {
+      height: 100%;
+      width: calc(300px*18);
+      display: flex;
+      animation: slide 35s linear infinite;
+    }
+
+    .footer-slider .slider-wrapper:hover {
+      animation-play-state: paused;
+    }
+
+    .footer-slider .slide {
+      width: 250px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .footer-slider .img-container {
+      /* width: 80%; */
+      /* height: 80%; */
+      overflow: hidden;
+      position: relative;
+    }
+
+    .footer-slider .burger-image {
+      object-fit: cover;
+      width: 150px;
+    }
+
+    @keyframes slide {
+      0% {
+        transform: translateX(0)
+      }
+
+      100% {
+        transform: translateX(calc(-300px*9))
+      }
+    }
+
+    .overflow-hidden {
+      overflow: hidden;
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("contactForm");
+
+      if (!form) {
+        console.error("contactForm not found");
+        return;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const data = new FormData(form);
+
+        const text = `Hello, I would like to start a project.
+
+        Name: ${data.get("name")}
+        Email: ${data.get("email")}
+        Event Type: ${data.get("type")}
+        Message: ${data.get("message")}`;
+
+        window.open(
+          `https://wa.me/9426286672?text=${encodeURIComponent(text)}`,
+          "_blank"
+        );
+
+        // Optional UI feedback
+        document.getElementById("formNote").style.display = "block";
+        form.reset();
+      });
+    });
+  </script>
+
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <!-- <div class="brand-mark" aria-hidden="true"></div> -->
+        <img src="src/img/DVJ.png" alt="dvj" class="brand-mark">
+        <!-- <h1>DVJ Event Visualization</h1> -->
+      </div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+
+        <div class="cta-row">
+          <a href="https://wa.me/9426286672" class="btn btn-primary d-flex align-items-center text-white">
+            <i class="fa-brands fa-whatsapp whatsapp-icon text-white"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="container hero-wrap">
+      <div class="reveal">
+        <div class="eyebrow">Crafting Events in 3D</div>
+        <h2 class="heading">DVJ Event Visualization</h2>
+        <p>Visualizing Events Before They Happen. We creates photorealistic 3D renders and cinematic walkthroughs that
+          help event planners and clients clearly see the design, scale, and ambience of an event before execution
+          begins.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#portfolio">View Portfolio</a>
+          <a class="btn btn-ghost" href="#contact">Get Your Event Visualized</a>
+        </div>
+      </div>
+      <div class="hero-media reveal" aria-label="Cinematic 3D event visualization hero">
+        <!-- <span class="glass-tag">Cinematic Render • Depth of Field</span> -->
+        <!-- <img src="src/img/hero-img.png" alt=""> -->
+        <video class="video" autoplay muted loop playsinline poster="src/img/hero-img.png">
+          <source src="https://cdn.coverr.co/videos/coverr-wedding-ceremony-8692/1080p.mp4" type="video/mp4">
+        </video>
+        <!-- <div class="hero-stats">
+          <div class="chip">Photorealistic Materials</div>
+          <div class="chip">Soft Warm Lighting</div>
+          <div class="chip">Approved by Planners</div>
+        </div> -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">About Us</span>
+        <div class="rule"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <h3 class="heading" style="font-size:32px;margin:0 0 12px">Design-first. Detail-obsessed. Client-focused.</h3>
+          <p class="subtle" style="margin:0 0 18px">
+            DVJ Event Visualization creates photorealistic 3D visuals and cinematic walkthroughs for weddings, luxury
+            events, and corporate setups. Our work helps planners and clients visualize scale, lighting, and ambience
+            clearly - enabling faster approvals and confident execution.
+          </p>
+          <div class="values">
+            <div class="pill"><span class="dot"></span> Photorealistic Quality</div>
+            <div class="pill"><span class="dot"></span> Creative Renders</div>
+            <div class="pill"><span class="dot"></span> Client-Focused Design</div>
+            <div class="pill"><span class="dot"></span> Event Planner Friendly Workflow</div>
+          </div>
+        </div>
+        <div class="process reveal">
+          <img src="src/img/about-img.png" alt="Abstract render representing creativity and 3D artistry">
+          <div class="overlay">From initial concepts to final ray-traced visuals and cinematic walkthroughs, every step
+            is crafted for clarity, speed, and finesse.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Services</span>
+        <div class="rule"></div>
+      </div>
+      <div class="grid d-flex justify-content-center">
+        <div class="card reveal">
+          <div class="thumb">
+            <img src="src/img/service/wedding.jpg" alt="Wedding event 3D visualization">
+            <span class="badge">Wedding</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <h4 class="heading" style="font-size:20px;margin:0">Wedding Event Visualization</h4>
+            <!-- <div class="icon" aria-hidden="true">💍</div> -->
+          </div>
+          <p class="subtle" style="margin:0">Elegant 3D wedding visuals showcasing mandaps, aisles, décor flow, and
+            lighting ambiance.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="thumb">
+            <img src="src/img/service/mandap.jpg" alt="Stage and mandap design">
+            <span class="badge">Stage</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <h4 class="heading" style="font-size:20px;margin:0">Stage & Mandap Design</h4>
+            <!-- <div class="icon" aria-hidden="true">🏛️</div> -->
+          </div>
+          <p class="subtle" style="margin:0">Impact-driven stage and mandap concepts for engagements, receptions, and
+            milestone events.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="thumb">
+            <img src="src/img/service/corporate.jpg" alt="Corporate event renders">
+            <span class="badge">Corporate</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <h4 class="heading" style="font-size:20px;margin:0">Corporate Event Visualizations</h4>
+            <!-- <div class="icon" aria-hidden="true">🏢</div> -->
+          </div>
+          <p class="subtle" style="margin:0">Professional event renders designed for conferences, launches, and branded
+            experiences.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="thumb">
+            <img src="src/img/service/decor.jpg" alt="Decor visualization">
+            <span class="badge">Decor</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <h4 class="heading" style="font-size:20px;margin:0">Decor & Spatial Styling</h4>
+            <!-- <div class="icon" aria-hidden="true">🪑</div> -->
+          </div>
+          <p class="subtle" style="margin:0">Detailed décor visuals including eyewalls, moodboards, selfie points, and
+            themed layouts.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="thumb">
+            <img src="src/img/service/walkthrough.png" alt="Cinematic event video">
+            <span class="badge">Cinematic</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <h4 class="heading" style="font-size:20px;margin:0">Walkthrough & Cinematic Videos</h4>
+            <!-- <div class="icon" aria-hidden="true">🎬</div> -->
+          </div>
+          <p class="subtle" style="margin:0">Cinematic walkthroughs that bring event spaces to life through movement and
+            mood.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="portfolio">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Portfolio</span>
+        <div class="rule"></div>
+      </div>
+      <!-- <div class="filter">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="Wedding">Wedding</button>
+        <button class="tab" data-filter="Corporate">Corporate</button>
+        <button class="tab" data-filter="Luxury">Luxury Events</button>
+        <button class="tab" data-filter="Concept">Concept Designs</button>
+      </div> -->
+
+      <div class="owl-carousel owl-theme">
+        <figure class="item glow" data-cat="Wedding">
+          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=1600&auto=format&fit=crop"
+            alt="Luxury wedding stage render">
+          <!-- <figcaption class="badge">Wedding</figcaption> -->
+        </figure>
+        <figure class="item glow" data-cat="Corporate">
+          <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600&auto=format&fit=crop"
+            alt="Corporate conference render">
+        </figure>
+        <figure class="item glow" data-cat="Luxury">
+          <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1600&auto=format&fit=crop"
+            alt="Luxury ballroom decor">
+        </figure>
+        <figure class="item glow" data-cat="Concept">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1600&auto=format&fit=crop"
+            alt="Concept stage design">
+        </figure>
+        <figure class="item glow" data-cat="Wedding">
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1600&auto=format&fit=crop"
+            alt="Mandap floral visualization">
+        </figure>
+        <figure class="item glow" data-cat="Corporate">
+          <img src="https://images.unsplash.com/photo-1485217988980-11786ced9454?q=80&w=1600&auto=format&fit=crop"
+            alt="Product launch stage">
+        </figure>
+        <figure class="item glow" data-cat="Luxury">
+          <img src="https://images.unsplash.com/photo-1521336575822-6da63fb45455?q=80&w=1600&auto=format&fit=crop"
+            alt="Gala dinner setting">
+        </figure>
+        <figure class="item glow" data-cat="Concept">
+          <img src="https://images.unsplash.com/photo-1501556424050-d4816356b73e?q=80&w=1600&auto=format&fit=crop"
+            alt="Stage lighting concept">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Contact Us</span>
+        <div class="rule"></div>
+      </div>
+      <div class="contact-wrap">
+        <form class="form reveal" id="contactForm">
+          <h3 class="heading" style="font-size:26px;margin:0 0 8px">Start Your Project</h3>
+          <p class="subtle" style="margin:0 0 16px">Tell us about your event and we’ll reply within 24 hours.</p>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="type">Event Type</label>
+            <select id="type" name="type" required>
+              <option value="" disabled selected>Select event type</option>
+              <option>Wedding</option>
+              <option>Corporate</option>
+              <option>Luxury Event</option>
+              <option>Concept Design</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message"
+              placeholder="Share your venue, date, style, and any references..."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Start Your Project</button>
+          <div id="formNote" class="subtle" style="margin-top:10px;display:none">Thank you! We’ll get back to you
+            shortly.</div>
+        </form>
+        <div>
+          <img src="src/img/start_your_project.jpg" alt="contact" class="contact-img"
+            style="margin-bottom: 10px; border-radius: 22px; width: 100%; height: 285px; object-fit: cover; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 6px 20px rgba(0, 0, 0, 0.06); border: 1px solid rgba(0, 0, 0, .06);">
+
+          <aside class="contact-aside reveal">
+            <div class="soft-shape" aria-hidden="true"></div>
+            <h4 class="heading" style="font-size:22px;margin:0 0 10px">Prefer a quick chat?</h4>
+            <p class="subtle" style="margin:0 0 10px">Reach us on WhatsApp or email for instant responses and
+              availability.</p>
+            <div class="contact-icons">
+              <a class="icon-btn" href="https://wa.me/9426286672" target="_blank" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a class="icon-btn" href="mailto:dvj.s3d@gmail.com" aria-label="Email">
+                <i class="fa-regular fa-envelope"></i>
+              </a>
+              <a class="icon-btn" href="https://www.instagram.com/dvj_darshan?igsh=YjM1Mzc1ZWx0YWg4&utm_source=qr"
+                target="_blank" aria-label="Behance">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+            </div>
+            <div style="height:14px"></div>
+            <div class="pill"><span class="dot"></span> Typical turnaround: 3–7 days</div>
+            <div style="height:8px"></div>
+            <div class="pill"><span class="dot"></span> Revisions included</div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-slider ">
+    <div class="container-fluid foot overflow-hidden">
+      <div class="brand" style="gap:10px">
+        <!-- <div class="brand-mark" style="width:28px;height:28px" aria-hidden="true"></div>
+        <strong>DVJ Event Visualization</strong> -->
+
+        <div class="">
+          <div class="burger-slider">
+            <div class="slider-wrapper">
+
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+              <div class="slide">
+                <div class="img-container">
+                  <img src="src/img/DVJ.png" alt="" class="burger-image">
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- <div class="slider">
+          <div class="slide-track">
+            <div class="slide">
+              <img src="src/img/DVJ.png" width="100px" alt="" />
+            </div>
+            <div class="slide">
+              <img src="src/img/DVJ.png" width="100px" alt="" />
+            </div>
+            <div class="slide">
+              <img src="src/img/DVJ.png" width="100px" alt="" />
+            </div>
+            <div class="slide">
+              <img src="src/img/DVJ.png" width="100px" alt="" />
+            </div>
+            <div class="slide">
+              <img src="src/img/DVJ.png" width="100px" alt="" />
+            </div>
+            <div class="slide">
+              <img src="src/img/DVJ.png" width="100px" alt="" />
+            </div>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <!-- Owl Carousel JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+  <script>
+    // Intersection reveal
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('show'); obs.unobserve(e.target); }
+      })
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Portfolio filter
+    const tabs = document.querySelectorAll('.tab');
+    const items = document.querySelectorAll('#gallery .item');
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const f = t.dataset.filter;
+      items.forEach(i => {
+        const show = f === 'all' || i.dataset.cat === f || (f === 'Luxury' && i.dataset.cat === 'Luxury');
+        i.style.display = show ? 'block' : 'none';
+      });
+    }));
+
+    // Contact form demo handling
+    // const form = document.getElementById('contactForm');
+    // const note = document.getElementById('formNote');
+    // form.addEventListener('submit', (e) => {
+    //   e.preventDefault();
+    //   note.style.display = 'block';
+    //   form.reset();
+    // });
+
+    // Current year
+    // document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth anchor offset for fixed nav
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el) {
+          e.preventDefault();
+          const y = el.getBoundingClientRect().top + window.scrollY - 76;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      });
+    });
+
+
+    $('.owl-carousel').owlCarousel({
+      loop: true,
+      margin: 10,
+      autoWidth: true,
+      items: 4,
+      autoplay: true,
+      autoplayTimeout: 3000,
+      autoplayHoverPause: true,
+      nav: false,
+      dots: false,
+      responsive: {
+        0: { items: 1 },
+        576: { items: 2 },
+        992: { items: 4 }
+      }
+    });
+
+  </script>
+</body>
+
+</html>
