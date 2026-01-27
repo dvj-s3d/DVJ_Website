@@ -18,6 +18,11 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+
   <style>
     :root {
       --bg: #fffdf8;
@@ -630,6 +635,17 @@
       transition: .3s
     }
 
+    .icon-btn-custom {
+      width: 180px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .icon-btn-custom span {
+      margin-left: 5px;
+    }
+
     .icon-btn:hover {
       transform: translateY(-3px)
     }
@@ -1111,6 +1127,14 @@
       display: none;
     }
 
+    .display-phone {
+      display: flex;
+    }
+
+    .display-non-phone {
+      display: none;
+    }
+
     /* Responsive Mobile Nav */
     @media (max-width: 768px) {
       .navbar {
@@ -1196,6 +1220,18 @@
       .portfolio-non-slider {
         display: block;
       }
+
+      .display-phone {
+        display: none;
+      }
+
+      .display-non-phone {
+        display: block;
+      }
+
+      .icon-btn-custom {
+        width: 196px;
+      }
     }
 
     @media (max-width: 400px) {
@@ -1238,7 +1274,7 @@
 *Message:* ${data.get("message")}`;
 
         window.open(
-          `https://wa.me/9426286672?text=${encodeURIComponent(text)}`,
+          `https://wa.me/+919426286672?text=${encodeURIComponent(text)}`,
           "_blank"
         );
 
@@ -1277,7 +1313,9 @@
   <header class="container-fluid d-flex justify-content-center header-blur">
     <div class="container header animate-header">
       <div class="logo">
-        <img src="src/img/DVJ.png" alt="dvj" class="brand-mark">
+        <a href="index.html">
+          <img src="src/img/DVJ.png" alt="dvj" class="brand-mark">
+        </a>
       </div>
 
       <nav class="navbar" id="navbar">
@@ -1290,7 +1328,7 @@
 
       <div class="right-section">
         <div class="cta-row">
-          <a href="https://wa.me/9426286672" class="btn btn-primary d-flex align-items-center text-white">
+          <a href="https://wa.me/+919426286672" class="btn btn-primary d-flex align-items-center text-white">
             <i class="fa-brands fa-whatsapp whatsapp-icon text-white"></i> WhatsApp
           </a>
         </div>
@@ -1360,7 +1398,7 @@
           </div>
         </div>
         <div class="process reveal">
-          <img src="src/img/about-img.png" alt="Abstract render representing creativity and 3D artistry">
+          <img src="src/img/about-img.webp" alt="Abstract render representing creativity and 3D artistry">
           <div class="overlay">From initial concepts to final ray-traced visuals and cinematic walkthroughs, every step
             is crafted for clarity, speed, and finesse.</div>
         </div>
@@ -1463,38 +1501,50 @@
       <div class="portfolio-slider">
         <div class="owl-carousel owl-theme">
           <figure class="item glow" data-cat="bar">
-            <img src="src/img/portfolio/bar.png" alt="bar">
+            <img src="src/img/portfolio/bar.webp" alt="bar">
             <!-- <figcaption class="badge">Wedding</figcaption> -->
           </figure>
           <figure class="item glow" data-cat="couple_stage">
-            <img src="src/img/portfolio/couple_stage.png" alt="couple_stage">
+            <img src="src/img/portfolio/couple_stage.webp" alt="couple_stage">
           </figure>
           <figure class="item glow" data-cat="dance">
-            <img src="src/img/portfolio/dance.png" alt="dance">
-          </figure>
-          <figure class="item glow" data-cat="gate">
-            <img src="src/img/portfolio/gate.png" alt="gate">
+            <img src="src/img/portfolio/dance.webp" alt="dance">
           </figure>
           <figure class="item glow" data-cat="lounge">
-            <img src="src/img/portfolio/lounge.png" alt="lounge">
+            <img src="src/img/portfolio/lounge.webp" alt="lounge">
           </figure>
           <figure class="item glow" data-cat="passage">
-            <img src="src/img/portfolio/passage.png" alt="passage">
+            <img src="src/img/portfolio/passage.webp" alt="passage">
           </figure>
           <figure class="item glow" data-cat="prop">
-            <img src="src/img/portfolio/prop.png" alt="prop">
+            <img src="src/img/portfolio/prop.webp" alt="prop">
+          </figure>
+          <figure class="item glow" data-cat="gate">
+            <img src="src/img/portfolio/gate.webp" alt="gate">
           </figure>
           <figure class="item glow" data-cat="reception">
-            <img src="src/img/portfolio/reception.png" alt="reception">
+            <img src="src/img/portfolio/reception_3.webp" alt="reception">
+          </figure>
+          <figure class="item glow" data-cat="reception">
+            <img src="src/img/portfolio/reception_2.webp" alt="reception">
+          </figure>
+          <figure class="item glow" data-cat="reception">
+            <img src="src/img/portfolio/reception.webp" alt="reception">
           </figure>
           <figure class="item glow" data-cat="varmala">
-            <img src="src/img/portfolio/varmala.png" alt="varmala">
+            <img src="src/img/portfolio/varmala.webp" alt="varmala">
           </figure>
           <figure class="item glow" data-cat="vidhi_mandap">
-            <img src="src/img/portfolio/vidhi_mandap.png" alt="vidhi_mandap">
+            <img src="src/img/portfolio/vidhi_mandap.webp" alt="vidhi_mandap">
           </figure>
           <figure class="item glow" data-cat="wedding">
-            <img src="src/img/portfolio/wedding.png" alt="wedding">
+            <img src="src/img/portfolio/engagement.webp" alt="wedding">
+          </figure>
+          <figure class="item glow" data-cat="ew3">
+            <img src="src/img/portfolio/ew3.webp" alt="ew3">
+          </figure>
+          <figure class="item glow" data-cat="haldi_carnival">
+            <img src="src/img/portfolio/haldi_carnival.webp" alt="haldi_carnival">
           </figure>
         </div>
       </div>
@@ -1502,38 +1552,50 @@
       <div class="portfolio-non-slider">
         <div class="">
           <figure class="item glow" data-cat="bar">
-            <img src="src/img/portfolio/bar.png" alt="bar">
+            <img src="src/img/portfolio/bar.webp" alt="bar">
             <!-- <figcaption class="badge">Wedding</figcaption> -->
           </figure>
           <figure class="item glow" data-cat="couple_stage">
-            <img src="src/img/portfolio/couple_stage.png" alt="couple_stage">
+            <img src="src/img/portfolio/couple_stage.webp" alt="couple_stage">
           </figure>
           <figure class="item glow" data-cat="dance">
-            <img src="src/img/portfolio/dance.png" alt="dance">
-          </figure>
-          <figure class="item glow" data-cat="gate">
-            <img src="src/img/portfolio/gate.png" alt="gate">
+            <img src="src/img/portfolio/dance.webp" alt="dance">
           </figure>
           <figure class="item glow" data-cat="lounge">
-            <img src="src/img/portfolio/lounge.png" alt="lounge">
+            <img src="src/img/portfolio/lounge.webp" alt="lounge">
           </figure>
           <figure class="item glow" data-cat="passage">
-            <img src="src/img/portfolio/passage.png" alt="passage">
+            <img src="src/img/portfolio/passage.webp" alt="passage">
           </figure>
           <figure class="item glow" data-cat="prop">
-            <img src="src/img/portfolio/prop.png" alt="prop">
+            <img src="src/img/portfolio/prop.webp" alt="prop">
+          </figure>
+          <figure class="item glow" data-cat="gate">
+            <img src="src/img/portfolio/gate.webp" alt="gate">
           </figure>
           <figure class="item glow" data-cat="reception">
-            <img src="src/img/portfolio/reception.png" alt="reception">
+            <img src="src/img/portfolio/reception_3.webp" alt="reception">
+          </figure>
+          <figure class="item glow" data-cat="reception">
+            <img src="src/img/portfolio/reception_2.webp" alt="reception">
+          </figure>
+          <figure class="item glow" data-cat="reception">
+            <img src="src/img/portfolio/reception.webp" alt="reception">
           </figure>
           <figure class="item glow" data-cat="varmala">
-            <img src="src/img/portfolio/varmala.png" alt="varmala">
+            <img src="src/img/portfolio/varmala.webp" alt="varmala">
           </figure>
           <figure class="item glow" data-cat="vidhi_mandap">
-            <img src="src/img/portfolio/vidhi_mandap.png" alt="vidhi_mandap">
+            <img src="src/img/portfolio/vidhi_mandap.webp" alt="vidhi_mandap">
           </figure>
           <figure class="item glow" data-cat="wedding">
-            <img src="src/img/portfolio/wedding.png" alt="wedding">
+            <img src="src/img/portfolio/engagement.webp" alt="wedding">
+          </figure>
+          <figure class="item glow" data-cat="ew3">
+            <img src="src/img/portfolio/ew3.webp" alt="ew3">
+          </figure>
+          <figure class="item glow" data-cat="haldi_carnival">
+            <img src="src/img/portfolio/haldi_carnival.webp" alt="haldi_carnival">
           </figure>
         </div>
       </div>
@@ -1588,13 +1650,13 @@
             <p class="subtle" style="margin:0 0 10px">Reach us on WhatsApp or email for instant responses and
               availability.</p>
             <div class="contact-icons">
-              <a class="icon-btn" href="https://wa.me/9426286672" target="_blank" aria-label="WhatsApp">
+              <a class="icon-btn" href="https://wa.me/+919426286672" target="_blank" aria-label="WhatsApp">
                 <i class="fa-brands fa-whatsapp"></i>
               </a>
               <a class="icon-btn" href="mailto:dvj.s3d@gmail.com" aria-label="Email">
                 <i class="fa-regular fa-envelope"></i>
               </a>
-              <a class="icon-btn" href="https://www.instagram.com/dvj_darshan?igsh=YjM1Mzc1ZWx0YWg4&utm_source=qr"
+              <a class="icon-btn" href="https://www.instagram.com/s3d_event_visualization"
                 target="_blank" aria-label="Behance">
                 <i class="fa-brands fa-instagram"></i>
               </a>
@@ -1602,6 +1664,18 @@
                 href="https://in.pinterest.com/S3D_Event_Visualization/?actingBusinessId=1111685626677482780"
                 target="_blank" aria-label="Behance">
                 <i class="fa-brands fa-pinterest"></i>
+              </a>
+              <a class="icon-btn icon-btn-custom display-phone" href="tel:+919426286672"
+                aria-label="Call +91 94262 86672">
+                <i class="fa-solid fa-phone"></i>
+                <span>+91 94262 86672</span>
+              </a>
+            </div>
+            <div class="contact-icons display-non-phone">
+              <a class="icon-btn icon-btn-custom" href="tel:+919426286672"
+                aria-label="Call +91 94262 86672">
+                <i class="fa-solid fa-phone"></i>
+                <span>+91 94262 86672</span>
               </a>
             </div>
             <div style="height:14px"></div>
